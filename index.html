@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFP — HRIS/HRM Sistemi | Birbank Style</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Icons (Phosphor Icons - React Style) -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<style>
+/* ══════════════════════════════════════════
+   BIRBANK STYLE TOKENS
+══════════════════════════════════════════ */
+:root {
+  /* Brand Colors */
+  --brand-gradient: linear-gradient(135deg, #FF3D3D 0%, #FF8534 100%);
+  --brand-red:      #ED1C24;
+  --brand-dark:     #121212;
+  
+  /* UI Colors */
+  --bg-body:        #F4F5F7;
+  --bg-card:        #FFFFFF;
+  --bg-hover:       #FFF5F5;
+  
+  /* Text Colors */
+  --text-main:      #171923;
+  --text-muted:     #718096;
+  --text-light:     #FFFFFF;
+
+  /* Status Colors */
+  --s-critical:     #E53E3E;
+  --s-high:         #DD6B20;
+  --s-medium:       #D69E2E;
+  --s-low:          #38A169;
+  
+  --s-critical-bg:  #FFF5F5;
+  --s-high-bg:      #FFFAF0;
+  --s-medium-bg:    #FFFFF0;
+  --s-low-bg:       #F0FFF4;
+
+  /* Dimensions */
+  --radius-sm:      8px;
+  --radius-md:      16px;
+  --radius-lg:      24px;
+  --shadow-sm:      0 2px 4px rgba(0,0,0,0.02);
+  --shadow-md:      0 8px 30px rgba(0,0,0,0.06);
+  --shadow-brand:   0 10px 25px rgba(237, 28, 36, 0.25);
+
+  --font-main:      'Montserrat', sans-serif;
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-body);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+ul { list-style: none; }
+
+/* ══════════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════════ */
+.hero {
+  background: var(--brand-dark);
+  color: var(--text-light);
+  padding: 80px 24px 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -20%;
+  width: 80%; height: 200%;
+  background: var(--brand-gradient);
+  opacity: 0.15;
+  filter: blur(80px);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.logo-badge {
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -1px;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -1.5px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  opacity: 0.8;
+  max-width: 600px;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(5px);
+}
+
+.stat-val {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════════ */
+.page-wrapper {
+  margin-top: -60px;
+  padding-bottom: 100px;
+}
+
+/* ══════════════════════════════════════════
+   API CALLOUT
+══════════════════════════════════════════ */
+.api-banner {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-brand);
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 48px;
+  border-left: 6px solid var(--brand-red);
+  position: relative;
+  overflow: hidden;
+}
+
+.api-banner::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: var(--brand-gradient);
+}
+
+.api-icon {
+  width: 48px; height: 48px;
+  background: var(--s-critical-bg);
+  color: var(--brand-red);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.api-content h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.api-content p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.code-pill {
+  font-family: 'Courier New', monospace;
+  background: var(--bg-body);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--brand-red);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ══════════════════════════════════════════
+   TOC GRID
+══════════════════════════════════════════ */
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin: 40px 0 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title::after { content: ''; height: 1px; flex: 1; background: #E2E8F0; }
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.toc-card {
+  background: var(--bg-card);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toc-card:hover {
+  border-color: #FFCAA6;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.toc-icon {
+  font-size: 20px;
+  color: var(--brand-red);
+}
+
+.toc-text {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+/* ══════════════════════════════════════════
+   MODULE CARDS
+══════════════════════════════════════════ */
+.module-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+  overflow: hidden;
+  border: 1px solid #F0F0F0;
+}
+
+.module-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid #F0F0F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #ffffff, #fffdfa);
+}
+
+.mh-left { display: flex; align-items: center; gap: 16px; }
+
+.mh-icon-box {
+  width: 44px; height: 44px;
+  background: var(--brand-gradient);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(237, 28, 36, 0.2);
+}
+
+.mh-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.mh-desc { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+.req-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.req-table th {
+  text-align: left;
+  padding: 16px 32px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: #FAFAFA;
+}
+
+.req-table td {
+  padding: 18px 32px;
+  border-bottom: 1px solid #F7F7F7;
+  vertical-align: middle;
+}
+
+.req-table tr:last-child td { border-bottom: none; }
+.req-table tr:hover { background: var(--bg-hover); }
+
+.req-title { font-weight: 600; color: var(--text-main); font-size: 13px; min-width: 160px; }
+.req-desc { color: var(--text-main); font-size: 13px; line-height: 1.6; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.b-critical { background: var(--s-critical-bg); color: var(--s-critical); }
+.b-high     { background: var(--s-high-bg);     color: var(--s-high); }
+.b-medium   { background: var(--s-medium-bg);   color: var(--s-medium); }
+.b-low      { background: var(--s-low-bg);      color: var(--s-low); }
+
+/* AZ Note */
+.az-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fff;
+  background: #00B2A9; /* Cyan for contrast */
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.site-footer {
+  border-top: 1px solid #E2E8F0;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--brand-dark);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+.btn-download:hover { transform: translateY(-2px); }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .req-table th:nth-child(3), .req-table td:nth-child(3) { display: none; } /* Hide priority on mobile */
+  .hero-content h1 { font-size: 36px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div class="logo-badge">
+        <i class="ph-fill ph-bank"></i>
+        HRIS RFP
+      </div>
+      <div class="status-pill">Vendorlar üçün · Məxfi</div>
+    </div>
+    
+    <div class="hero-content">
+      <h1>İnsan Resursları <br> İdarəetmə Sistemi</h1>
+      <p>Yeni nəsil HRIS platforması üçün funksional və texniki tələblər sənədi. Azərbaycan Əmək Məcəlləsi, ƏMAS inteqrasiyası və müasir API arxitekturası.</p>
+    </div>
+
+    <div class="hero-grid">
+      <div class="stat-card">
+        <div class="stat-val">24 Fevral</div>
+        <div class="stat-label">2026-cı il</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">116</div>
+        <div class="stat-label">Ümumi Tələb</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">17</div>
+        <div class="stat-label">Critical Modul</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">API</div>
+        <div class="stat-label">OAuth2 & REST</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container page-wrapper">
+
+  <!-- API ALERT -->
+  <div class="api-banner">
+    <div class="api-icon"><i class="ph-bold ph-plugs-connected"></i></div>
+    <div class="api-content">
+      <h3>İnteqrasiya Tələbi</h3>
+      <p>
+        HR sistemi mərkəzi məlumat mənbəyi (Master Data Source) kimi çıxış etməlidir. 
+        Digər sistemlərlə (məsələn: <strong>LDAP Active Directory, LMS, PMS, Korporativ ERP</strong> və s.) inteqrasiya zamanı, HRIS sistemi açıq API təqdim etməlidir. 
+        Xarici sistemlər işçi məlumatlarını əldə etmək üçün öz tərəflərində bu API-ni istehlak edəcək (consume) şəkildə tənzimləmələrə malik olmalıdırlar.
+      </p>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="section-title">Modul Kataloqu</div>
+  <div class="toc-grid">
+    <a href="#m-core" class="toc-card"><i class="ph-fill ph-gear toc-icon"></i><span class="toc-text">Əsas Sistem</span></a>
+    <a href="#m-security" class="toc-card"><i class="ph-fill ph-shield-check toc-icon"></i><span class="toc-text">Təhlükəsizlik</span></a>
+    <a href="#m-org" class="toc-card"><i class="ph-fill ph-buildings toc-icon"></i><span class="toc-text">Org Struktur</span></a>
+    <a href="#m-position" class="toc-card"><i class="ph-fill ph-clipboard-text toc-icon"></i><span class="toc-text">Vəzifə İdarəsi</span></a>
+    <a href="#m-recruit" class="toc-card"><i class="ph-fill ph-user-plus toc-icon"></i><span class="toc-text">İşə Qəbul</span></a>
+    <a href="#m-onboard" class="toc-card"><i class="ph-fill ph-rocket-launch toc-icon"></i><span class="toc-text">Onboarding</span></a>
+    <a href="#m-emp" class="toc-card"><i class="ph-fill ph-user toc-icon"></i><span class="toc-text">İşçi Məlumat</span></a>
+    <a href="#m-docs" class="toc-card"><i class="ph-fill ph-file-text toc-icon"></i><span class="toc-text">Sənəd İdarəsi</span></a>
+    <a href="#m-time" class="toc-card"><i class="ph-fill ph-clock toc-icon"></i><span class="toc-text">İş Vaxtı</span></a>
+    <a href="#m-shift" class="toc-card"><i class="ph-fill ph-arrows-clockwise toc-icon"></i><span class="toc-text">Növbəli İş</span></a>
+    <a href="#m-leave" class="toc-card"><i class="ph-fill ph-sun-dim toc-icon"></i><span class="toc-text">Məzuniyyət</span></a>
+    <a href="#m-travel" class="toc-card"><i class="ph-fill ph-airplane-tilt toc-icon"></i><span class="toc-text">Ezamiyyət</span></a>
+    <a href="#m-payroll" class="toc-card"><i class="ph-fill ph-wallet toc-icon"></i><span class="toc-text">Əmək Haqqı</span></a>
+    <a href="#m-comp" class="toc-card"><i class="ph-fill ph-diamond toc-icon"></i><span class="toc-text">Kompensasiya</span></a>
+    <a href="#m-disc" class="toc-card"><i class="ph-fill ph-warning-circle toc-icon"></i><span class="toc-text">İntizam</span></a>
+    <a href="#m-offboard" class="toc-card"><i class="ph-fill ph-door-open toc-icon"></i><span class="toc-text">Offboarding</span></a>
+    <a href="#m-er" class="toc-card"><i class="ph-fill ph-handshake toc-icon"></i><span class="toc-text">Münasibətlər</span></a>
+    <a href="#m-analytics" class="toc-card"><i class="ph-fill ph-chart-bar toc-icon"></i><span class="toc-text">Analitika</span></a>
+    <a href="#m-reports" class="toc-card"><i class="ph-fill ph-files toc-icon"></i><span class="toc-text">Hesabatlar</span></a>
+    <a href="#m-integration" class="toc-card"><i class="ph-fill ph-plugs toc-icon"></i><span class="toc-text">İnteqrasiyalar</span></a>
+  </div>
+
+  <!-- MODULES -->
+  <div class="section-title">Funksional Tələblər</div>
+
+  <!-- Core Module -->
+  <div class="module-card" id="m-core">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-gear"></i></div>
+        <div>
+          <div class="mh-title">Əsas Sistem (Core)</div>
+          <div class="mh-desc">Platforma infrastrukturu və strukturlar</div>
+        </div>
+      </div>
+      <div class="badge b-critical">Critical</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Çox Şirkətli Struktur</td><td class="req-desc">Ana və törəmə şirkətlərin eyni instansiyada, lakin izolyasiya edilmiş şəkildə idarəsi.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Development Mühitləri</td><td class="req-desc">Test və canlı mühitlərin ayrı saxlanması (staging / production).</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Kütləvi Əməliyyatlar</td><td class="req-desc">Bir kliklə çoxlu işçinin məlumatlarını yeniləmək (bulk operations).</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Dil Dəstəyi</td><td class="req-desc">Azərbaycan, Rus və İngilis dillərinde istifadə (i18n).</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">API İnteqrasiya</td><td class="req-desc">Digər sistemlərlə RESTful API üzərindən avtomatik məlumat mübadiləsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Məlumat İdxalı</td><td class="req-desc">Excel (.xlsx) və CSV fayllarından kütləvi məlumat yükləmə.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Ehtiyat Nüsxə</td><td class="req-desc">Avtomatik backup sxemi və fəlakət bərpası (disaster recovery).</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Mobil Uyğunluq</td><td class="req-desc">Telefon və planşetdən responsive interfeys üzərindən rahat istifadə.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Brending</td><td class="req-desc">Şirkət loqosu, rəngləri və interfeys tənzimlənməsi (white-label).</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Security Module -->
+  <div class="module-card" id="m-security">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-shield-check"></i></div>
+        <div>
+          <div class="mh-title">Təhlükəsizlik</div>
+          <div class="mh-desc">Authentication, authorization, data protection</div>
+        </div>
+      </div>
+      <div class="badge b-high">High</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">İki Addımlı Giriş</td><td class="req-desc">SMS və ya e-poçt ilə iki faktorlu autentifikasiya (2FA / MFA).</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Vahid Giriş (SSO)</td><td class="req-desc">SAML / OpenID Connect ilə tək giriş, bütün sistemlərə çıxış.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Sahə İcazələri / Rollar</td><td class="req-desc">Sahə səviyyəsində məlumat görünürlüğünün rol əsaslı tənzimlənməsi (RBAC).</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Məlumat Maskalanması</td><td class="req-desc">Həssas sahələrin (maaş, FIN, şəxsiyyət) şifrələnməsi və maskalanması.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Dəyişiklik Tarixçəsi</td><td class="req-desc">Hər dəyişikliyin zaman damğası, istifadəçi və IP ilə tam audit log-u.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">GDPR Uyğunluğu</td><td class="req-desc">Avropa məlumat qoruma standartlarına (GDPR) uyğunluq.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Rol İdarəetməsi</td><td class="req-desc">Vəzifə dəyişiklikləri zamanı rol hüquqlarının avtomatik ötürülməsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Org Module -->
+  <div class="module-card" id="m-org">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-buildings"></i></div>
+        <div>
+          <div class="mh-title">Təşkilat Strukturu</div>
+          <div class="mh-desc">Org chart, hierarchy, cost centers</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Canlı Orqaniqram</td><td class="req-desc">Vizual, interaktiv və real vaxt rejimində yenilənən org chart.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Tabelilik Münasibətləri</td><td class="req-desc">Kimin kimə tabeli olduğunun çoxsəviyyəli idarəsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Matriks Struktur</td><td class="req-desc">İşçinin eyni vaxtda birbaşa və funksional rəhbərə tabe olması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Xərc Mərkəzləri</td><td class="req-desc">Şöbə və funksional sahələrə büdcə / xərc mərkəzlərinin bağlanması.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Coğrafi Bölgü</td><td class="req-desc">Filial, ofis və sahə işçilərinin koordinatlar ilə xəritə üzərindən idarəsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Mülki Müqavilə</td><td class="req-desc">Subpodratçı, mülki müqavilə və müvəqqəti işçilərin ayrıca idarəsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Position Module -->
+  <div class="module-card" id="m-position">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-clipboard-text"></i></div>
+        <div>
+          <div class="mh-title">Vəzifə İdarəetməsi</div>
+          <div class="mh-desc">Headcount planning, vacancies, transfers</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Ştat Cədvəli</td><td class="req-desc">Plan və faktiki işçi sayının real vaxtda müqayisəsi (headcount vs plan).</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Vakansiya İdarəsi</td><td class="req-desc">Açıq vəzifələrin aktiv saxlanması, ştat cədvəlinə bağlı vacancy pipeline.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Kütləvi Köçürmə</td><td class="req-desc">Bir anda çoxlu işçinin şöbə və ya vəzifəsinin dəyişdirilməsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Recruitment Module -->
+  <div class="module-card" id="m-recruit">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-user-plus"></i></div>
+        <div>
+          <div class="mh-title">İşə Qəbul (ATS)</div>
+          <div class="mh-desc">Vakansiya və namizəd idarəetməsi</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Vakansiya Paylaşımı</td><td class="req-desc">Vakansiyaların iş portallarına (boss.az, linkedin və s.) avtomatik yerləşdirilməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">CV Parsing</td><td class="req-desc">Yüklənən CV fayllarından məlumatların avtomatik oxunaraq xanalara doldurulması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Namizəd Statusu</td><td class="req-desc">Müsahibə mərhələlərinin, feedback-in və nəticənin izlənməsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Müsahibə Təqvimi</td><td class="req-desc">Müsahibələrin avtomatik planlaşdırılması, təqvim inteqrasiyası.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Test İnteqrasiyası</td><td class="req-desc">Onlayn psixometrik və texniki testlərin ATS-ə bağlanması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Təklif Məktubu</td><td class="req-desc">İş təklifinin (offer letter) şablondan avtomatik hazırlanması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Keçmiş Yoxlama</td><td class="req-desc">Əmək kitabçası, referans və sənədlərin yoxlanılması prosesi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Analitika</td><td class="req-desc">İşə qəbul mərhələləri, vaxt və dəyər üzrə hesabatlar.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">FIN Yoxlama <span class="az-tag">AZ</span></td><td class="req-desc">Namizədin FIN kodu ilə ilkin dövlət yoxlamalarının inteqrasiyası.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Onboarding Module -->
+  <div class="module-card" id="m-onboard">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-rocket-launch"></i></div>
+        <div>
+          <div class="mh-title">İşə Başlama (Onboarding)</div>
+          <div class="mh-desc">Contract generation, task automation, day-one planning</div>
+        </div>
+      </div>
+      <div class="badge b-low">Low</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Vəzifə Siyahısı</td><td class="req-desc">IT, inzibati və digər şöbələr üçün avtomatik yaradılan onboarding task siyahısı.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Müqavilə Şablonları</td><td class="req-desc">Şirkət brendinqinə uyğun müqavilə şablonlarından avtomatik sənəd hazırlama.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">İlk Gün Təqvimi</td><td class="req-desc">Yeni işçi üçün ilk həftənin strukturlaşdırılmış planlaşdırılması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Employee Module -->
+  <div class="module-card" id="m-emp">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-user"></i></div>
+        <div>
+          <div class="mh-title">İşçi Məlumatları</div>
+          <div class="mh-desc">Employee records, self-service, family data</div>
+        </div>
+      </div>
+      <div class="badge b-high">High</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Əmrlər Tarixçəsi</td><td class="req-desc">İşçinin bütün HR dəyişikliklərinin zaman xətti (timeline) üzrə göstərilməsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Şəxsi Kabinet</td><td class="req-desc">İşçinin öz məlumatlarını görə, yeniləyə bildiyi self-service portal.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Ailə Məlumatları <span class="az-tag">AZ</span></td><td class="req-desc">Uşaqlar, ailə üzvləri və onların məzuniyyət hüquqlarına təsiri.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Təhsil və Sertifikat</td><td class="req-desc">Diplom, sertifikat, lisenziya və peşəkar sənədlərin rəqəmsal arxivləşdirilməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Fotoşəkil / Badge</td><td class="req-desc">İşçi fotoşəklinin saxlanması, şirkət badge-i / ID kartının generasiyası.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Docs Module -->
+  <div class="module-card" id="m-docs">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-file-text"></i></div>
+        <div>
+          <div class="mh-title">Sənəd İdarəsi</div>
+          <div class="mh-desc">E-signature, templates, archive, versioning</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Elektron İmza <span class="az-tag">AZ</span></td><td class="req-desc">ASAN İmza və SİMA imza platformaları ilə sənəd imzalama inteqrasiyası.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Arayış Generasiyası</td><td class="req-desc">İş yeri, vəzifə, maaş arayışlarının şablondan avtomatik hazırlanması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Sənəd Şablonları</td><td class="req-desc">Əmr, müqavilə, xəbərdarlıq və digər HR sənədlərinin şablonları.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Sənəd Arxivi</td><td class="req-desc">Bütün sənədlərin elektron saxlanması, kateqoriyalaşdırılması və tam mətn axtarışı.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Versiya İdarəsi</td><td class="req-desc">Sənədin versiyalarının izlənməsi, aktiv versiyasının müəyyənləşdirilməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Time Module -->
+  <div class="module-card" id="m-time">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-clock"></i></div>
+        <div>
+          <div class="mh-title">İş Vaxtı və Davamiyyət</div>
+          <div class="mh-desc">Biometric, attendance, schedules, remote work</div>
+        </div>
+      </div>
+      <div class="badge b-critical">Critical</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Biometrik İnteqrasiya</td><td class="req-desc">Barmaq izi və üz tanıma cihazları ilə real vaxt davamiyyət sinxronizasiyası.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Qanunvericilik Yoxlaması <span class="az-tag">AZ</span></td><td class="req-desc">İstirahət, əlavə iş saatlarının AZ ƏM normalarına avtomatik uyğunluq yoxlaması.</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Gecikmə / Qeybuluq</td><td class="req-desc">Gecikmə, erkən çıxış və işə gəlməmənin avtomatik qeydiyyatı və hesabatı.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">İş Qrafiki</td><td class="req-desc">Fərdi, qrup və ofis / distant rejim üzrə iş qrafiklərinin yaradılması.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Distant Rejim</td><td class="req-desc">Uzaqdan iş (remote / hybrid) rejiminin qeydiyyatı və hesabatı.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Shift Module -->
+  <div class="module-card" id="m-shift">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-arrows-clockwise"></i></div>
+        <div>
+          <div class="mh-title">Növbəli İş</div>
+          <div class="mh-desc">Shift scheduling, night coefficients (AZ ƏM)</div>
+        </div>
+      </div>
+      <div class="badge b-high">High</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Növbə Cədvəli <span class="az-tag">AZ</span></td><td class="req-desc">Növbəli işçilər üçün qrafik, rotasiya və əmsal hesablamaları.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Növbə Dəyişikliyi</td><td class="req-desc">İşçilər arasında növbə mübadiləsi sorğusu və təsdiq prosesi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Gecə İşi Əmsalı <span class="az-tag">AZ</span></td><td class="req-desc">Gecə saatlarının avtomatik əmsal hesablaması (minimum 1.5x — AZ ƏM m.163).</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Leave Module -->
+  <div class="module-card" id="m-leave">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-sun-dim"></i></div>
+        <div>
+          <div class="mh-title">Məzuniyyət İdarəsi</div>
+          <div class="mh-desc">Leave balance, sick leave, AZ ƏM compliance</div>
+        </div>
+      </div>
+      <div class="badge b-critical">Critical</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">AZ ƏM Balans Hesabı <span class="az-tag">AZ</span></td><td class="req-desc">Uşaq yaşı, iş stajı, şərait üzrə differensial məzuniyyət hesablamaları.</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Kəsişmə Yoxlaması</td><td class="req-desc">Eyni dövr üçün iki məzuniyyət əmrinin sistemin tərəfindən bloklanması.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Kütləvi Yükləmə</td><td class="req-desc">İllik məzuniyyət cədvəlinin Excel formatından toplu yüklənməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Məzuniyyət Balansı</td><td class="req-desc">İşçinin istifadə etdiyi, qalan və gözlənilən məzuniyyət günlərinin idarəsi.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Təqvim İnteqrasiya</td><td class="req-desc">Təsdiq edilmiş məzuniyyətin Outlook / Google Calendar-a avtomatik əlavəsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Xəstəlik Məzuniyyəti <span class="az-tag">AZ</span></td><td class="req-desc">Xəstəlik vərəqəsinin qeydiyyatı, DSMF ilə hesablanması və ödənişi.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Travel Module -->
+  <div class="module-card" id="m-travel">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-airplane-tilt"></i></div>
+        <div>
+          <div class="mh-title">Ezamiyyət</div>
+          <div class="mh-desc">Travel norms, expense reports, international (AZ ƏM)</div>
+        </div>
+      </div>
+      <div class="badge b-high">High</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Ezamiyyət Normaları <span class="az-tag">AZ</span></td><td class="req-desc">Günlük, yemək və nəqliyyat xərclərinin dövlət normalarına uyğun hesablanması.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Xərc Hesabatı</td><td class="req-desc">Ezamiyyət xərclərinin sənədləşdirilməsi, multi-level təsdiq axını və ödəniş.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Xarici Ezamiyyət</td><td class="req-desc">Beynəlxalq ezamiyyət üçün valyuta konvertasiyası və xarici norma hesablaması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Payroll Module -->
+  <div class="module-card" id="m-payroll">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-wallet"></i></div>
+        <div>
+          <div class="mh-title">Əmək Haqqı (Payroll)</div>
+          <div class="mh-desc">Maaş, bonus və vergi hesablamaları</div>
+        </div>
+      </div>
+      <div class="badge b-critical">Critical</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Kütləvi Artım</td><td class="req-desc">Bütün işçilərə və ya seçilmiş qruplara eyni anda maaş artımı tətbiqi.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Keçmiş Düzəliş</td><td class="req-desc">Keçmiş aylara geriyə dönük maaş düzəlişi (retroactive payroll correction).</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">Pay Slip</td><td class="req-desc">Maaş hesab vərəqəsinin e-poçt və şəxsi kabinet vasitəsilə işçilərə göndərilməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Bank İnteqrasiya <span class="az-tag">AZ</span></td><td class="req-desc">Maaşların AZ banklarının sistemlərinə birbaşa köçürmə inteqrasiyası.</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Vergi Hesablama <span class="az-tag">AZ</span></td><td class="req-desc">Gəlir vergisi, sosial sığorta, işsizlik sığortasının avtomatik hesablanması (AZ).</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Maaş Simulyasiyası</td><td class="req-desc">Maaş dəyişikliyinin netto əmək haqqına təsirinin əvvəlcədən simulyasiyası.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Comp Module -->
+  <div class="module-card" id="m-comp">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-diamond"></i></div>
+        <div>
+          <div class="mh-title">Kompensasiya və Benefitlər</div>
+          <div class="mh-desc">Bonus, benefits, allowances, benchmarking</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Maaş Müqayisəsi</td><td class="req-desc">Daxili vəzifə qrupları ilə bazar maaşlarının müqayisəsi (benchmarking).</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Bonus və Mükafat</td><td class="req-desc">Performans göstəricilərinə əsaslanan dəyişən ödənişlərin hesablanması.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Sosial Paket</td><td class="req-desc">Tibbi sığorta, pensiya planı, korporativ güzəştlərin benefit modul üzərindən idarəsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Əlavələr</td><td class="req-desc">Yol, mobil, yemək, geyim əlavələrinin maaşa avtomatik hesablanması.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Kompensasiya Tarixi</td><td class="req-desc">İşçinin tam maaş, bonus, əlavə tarixçəsinin zaman xətti üzrə görünməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Disc Module -->
+  <div class="module-card" id="m-disc">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-warning-circle"></i></div>
+        <div>
+          <div class="mh-title">İntizam Tədbirləri</div>
+          <div class="mh-desc">Disciplinary actions, expiry tracking (AZ ƏM)</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Xəbərdarlıq Əmri <span class="az-tag">AZ</span></td><td class="req-desc">Xəbərdarlıq, töhmət, şiddətli töhmət əmrlərinin şablondan hazırlanması.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Pozuntu Tarixçəsi</td><td class="req-desc">İşçinin bütün keçmiş intizam tədbirlərinin xronoloji siyahısı.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Avto Ləğvetmə <span class="az-tag">AZ</span></td><td class="req-desc">İntizam tədbirinin 6 ay sonra avtomatik ləğv edilməsi (AZ ƏM m.184).</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Offboard Module -->
+  <div class="module-card" id="m-offboard">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-door-open"></i></div>
+        <div>
+          <div class="mh-title">İşdən Çıxma (Offboarding)</div>
+          <div class="mh-desc">Final settlement, handover, exit interview (AZ ƏM)</div>
+        </div>
+      </div>
+      <div class="badge b-critical">Critical</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Son Haqq-Hesab <span class="az-tag">AZ</span></td><td class="req-desc">İşdən çıxma növünə görə son maaş, kompensasiya hesablaması (AZ ƏM m.73-80).</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Exit Müsahibə</td><td class="req-desc">Strukturlaşdırılmış çıxış müsahibəsi formasının toplanması və analizi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Təhvil-Təslim</td><td class="req-desc">Avadanlıq, noutbuk, giriş kartı və maddi dəyərlərin qaytarılma prosesi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Alumni Qeydiyyat</td><td class="req-desc">Əvvəllər işləmiş şəxslərin (alumnis) passiv bazada saxlanması, yenidən qəbul imkanı.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ER Module -->
+  <div class="module-card" id="m-er">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-handshake"></i></div>
+        <div>
+          <div class="mh-title">İşçi Münasibətləri</div>
+          <div class="mh-desc">Grievances, surveys, union relations</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Şikayətlərin İdarəsi</td><td class="req-desc">İşçi şikayətlərinin qeydə alınması, kateqoriyalaşdırılması və həll prosesi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Araşdırma Prosesi</td><td class="req-desc">Daxili araşdırmaların sənədləşdirilməsi, cavabdeh şəxslər üzrə izlənməsi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Həmkarlar Ittifaqı</td><td class="req-desc">Həmkarlar ittifaqı müraciət və müzakirələrinin idarə edilməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">İşçi Sorğuları</td><td class="req-desc">Məmnuniyyət, engagement, pulse sorğularının planlanması və toplanması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Exit Sorğu Analizi</td><td class="req-desc">İşdən ayrılma səbəblərinin kateqoriyalar üzrə trend analizi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Analytics Module -->
+  <div class="module-card" id="m-analytics">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-chart-bar"></i></div>
+        <div>
+          <div class="mh-title">Analitika və Proqnozlama</div>
+          <div class="mh-desc">Workforce analytics, turnover, AI forecasting</div>
+        </div>
+      </div>
+      <div class="badge b-medium">Medium</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">Workforce Planning</td><td class="req-desc">Gələcək dövrlər üçün işçi ehtiyacının proqnozlaşdırılması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Turnover & Retention</td><td class="req-desc">İşdən çıxma dərəcəsi, saxlanma riski və trend analizi.</td><td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td></tr>
+        <tr><td class="req-title">Workforce Diversity</td><td class="req-desc">Cins, yaş, milliyyət, şöbə üzrə statistik müxtəliflik metriki.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Davamiyyət Trendi</td><td class="req-desc">Xəstəlik, işə gəlməmə və gecikmə tendensiyalarının analizi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Əmək Haqqı Xərcləri</td><td class="req-desc">İşçi xərclərinin büdcə vs aktual müqayisəsi, şöbə və modul üzrə breakdown.</td><td><span class="badge b-high"><span class="badge-dot"></span>High</span></td></tr>
+        <tr><td class="req-title">AI Proqnoz</td><td class="req-desc">Süni intellekt ilə əmək haqqı artımı, işdən çıxma riski proqnozları.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Reports Module -->
+  <div class="module-card" id="m-reports">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-files"></i></div>
+        <div>
+          <div class="mh-title">Dövlət Hesabatları</div>
+          <div class="mh-desc">1-Əmək, 4-Əmək, DSMF, Power BI (AZ mandatory)</div>
+        </div>
+      </div>
+      <div class="badge b-critical">Critical</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Funksiya</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="req-title">1-Əmək Hesabatı <span class="az-tag">AZ</span></td><td class="req-desc">Dövlət 1-Əmək statistik hesabatının XML formatında avtomatik hazırlanması.</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">4-Əmək Hesabatı <span class="az-tag">AZ</span></td><td class="req-desc">Dövlət 4-Əmək əmək haqqı hesabatının XML formatında hazırlanması.</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">DSMF Hesabatı <span class="az-tag">AZ</span></td><td class="req-desc">Dövlət Sosial Müdafiə Fondu üçün aylıq ödəniş hesabatlarının generasiyası.</td><td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td></tr>
+        <tr><td class="req-title">Custom Dashboard</td><td class="req-desc">Rəhbərlik üçün drag-and-drop fərdi idarəetmə panellərinin yaradılması.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Power BI İnteqrasiya</td><td class="req-desc">Microsoft Power BI-a canlı data connector vasitəsilə dərin analitika.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+        <tr><td class="req-title">Excel Export</td><td class="req-desc">Bütün hesabatların .xlsx formatında tam yüklənə bilməsi.</td><td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Integration Module (UPDATED) -->
+  <div class="module-card" id="m-integration">
+    <div class="module-header">
+      <div class="mh-left">
+        <div class="mh-icon-box"><i class="ph-bold ph-plugs"></i></div>
+        <div>
+          <div class="mh-title">İnteqrasiyalar</div>
+          <div class="mh-desc">API, Dövlət sistemləri və Xarici xidmətlər</div>
+        </div>
+      </div>
+      <div class="badge b-high">High</div>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Sistem</th><th>Təsvir</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="req-title">Xarici Sistemlər (LDAP, LMS, PMS)</td>
+          <td class="req-desc">Digər sistemlərlə (məsələn: LDAP Active Directory, LMS, PMS və s.) inteqrasiya üçün API təqdim edilməli, qarşı tərəf işçi məlumatlarını qəbul etmək üçün öz sistemlərində tənzimləmələr etməlidir.</td>
+          <td><span class="badge b-medium"><span class="badge-dot"></span>Medium</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">ƏMAS <span class="az-tag">AZ</span></td>
+          <td class="req-desc">Əmək Müqaviləsi Bildirişlərinin elektron hökumət portalına avtomatik ötürülməsi.</td>
+          <td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">Elektron İmza <span class="az-tag">AZ</span></td>
+          <td class="req-desc">ASAN İmza, SİMA və digər mobil imza vasitələri ilə sənədlərin imzalanması.</td>
+          <td><span class="badge b-high"><span class="badge-dot"></span>High</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">Power BI / Analytics</td>
+          <td class="req-desc">Məlumat bazasına birbaşa qoşulma (Direct Query) və ya API üzərindən BI hesabatlılıq.</td>
+          <td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">Mühasibat Sistemi</td>
+          <td class="req-desc">1C Mühasibat, SAP FI və ya analoji sistemlə xərc mərkəzləri üzrə data mübadiləsi.</td>
+          <td><span class="badge b-critical"><span class="badge-dot"></span>Critical</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">E-poçt Sistemi</td>
+          <td class="req-desc">SMTP / Microsoft Exchange ilə avtomatik e-poçt bildirişləri.</td>
+          <td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">Slack / MS Teams</td>
+          <td class="req-desc">Korporativ messencer-lərə HR bildirişlərinin push notification olaraq göndərilməsi.</td>
+          <td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td>
+        </tr>
+        <tr>
+          <td class="req-title">Zoom / Teams Görüş</td>
+          <td class="req-desc">Video konfrans platformaları ilə müsahibə planlaşdırma inteqrasiyası.</td>
+          <td><span class="badge b-low"><span class="badge-dot"></span>Low</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <strong>RFP-2026-HRIS</strong> &copy; 2026<br>
+      Bütün hüquqlar qorunur.
+    </div>
+    <a href="#" class="btn-download">
+      <i class="ph-bold ph-download-simple"></i>
+      PDF Yüklə
+    </a>
+  </footer>
+
+</div>
+
+</body>
+</html>
